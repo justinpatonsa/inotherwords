@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>In Other Words — A Film</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Crimson+Text:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #c8a96e;
+    --gold-dim: #8a6e3e;
+    --cream: #f0e8d0;
+    --cream-dim: #a89878;
+    --black: #06040a;
+    --deep: #0c0910;
+    --panel: #0f0c16;
+  }
+
+  html, body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'Crimson Text', Georgia, serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── POSTER SECTION ── */
+  .poster-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 40px 20px 60px;
+    position: relative;
+  }
+
+  .poster-wrap {
+    position: relative;
+    max-width: 520px;
+    width: 100%;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1.4s ease 0.3s forwards;
+  }
+
+  .poster-wrap img {
+    width: 100%;
+    display: block;
+    box-shadow:
+      0 0 80px rgba(200, 169, 110, 0.15),
+      0 40px 120px rgba(6, 4, 10, 0.9),
+      0 0 0 1px rgba(200, 169, 110, 0.1);
+  }
+
+  .scroll-hint {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.8s forwards;
+    cursor: pointer;
+  }
+
+  .scroll-hint span {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+  }
+
+  .scroll-arrow {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold-dim), transparent);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  /* ── CONTENT SECTION ── */
+  .content-section {
+    min-height: 100vh;
+    background: var(--deep);
+    border-top: 1px solid rgba(200, 169, 110, 0.15);
+    position: relative;
+  }
+
+  .content-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 300px;
+    background: linear-gradient(to bottom, var(--black), transparent);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* ── TABS ── */
+  .tabs-container {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(6, 4, 10, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200, 169, 110, 0.12);
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    padding: 0 20px;
+  }
+
+  .tab-btn {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--cream-dim);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 22px 36px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .tab-btn:hover {
+    color: var(--cream);
+  }
+
+  .tab-btn.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  .tab-divider {
+    width: 1px;
+    background: rgba(200, 169, 110, 0.12);
+    margin: 12px 0;
+  }
+
+  /* ── TAB PANELS ── */
+  .tab-panel {
+    display: none;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 70px 40px 100px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .tab-panel.active {
+    display: block;
+    animation: fadeIn 0.5s ease;
+  }
+
+  /* ── SYNOPSIS CONTENT ── */
+  .section-label {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(200, 169, 110, 0.15);
+    margin-top: 52px;
+  }
+
+  .section-title:first-child {
+    margin-top: 0;
+  }
+
+  .synopsis-hook {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--cream);
+    margin-bottom: 40px;
+    padding-left: 24px;
+    border-left: 1px solid var(--gold-dim);
+  }
+
+  .synopsis-body {
+    font-size: 18px;
+    line-height: 1.85;
+    color: #c8baa8;
+    margin-bottom: 24px;
+  }
+
+  .character-name {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
+  }
+
+  /* ── TREATMENT PANEL ── */
+  .treatment-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    text-align: center;
+    gap: 32px;
+    padding: 80px 40px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .treatment-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    letter-spacing: 4px;
+    color: var(--cream);
+    line-height: 1.2;
+  }
+
+  .treatment-subtitle {
+    font-family: 'Crimson Text', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--cream-dim);
+    max-width: 420px;
+    line-height: 1.7;
+  }
+
+  .download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--gold);
+    text-decoration: none;
+    padding: 18px 40px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 12px;
+  }
+
+  .download-btn:hover {
+    background: var(--cream);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(200, 169, 110, 0.25);
+  }
+
+  .download-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .treatment-meta {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+  }
+
+  .treatment-divider {
+    width: 60px;
+    height: 1px;
+    background: rgba(200, 169, 110, 0.3);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 1px solid rgba(200, 169, 110, 0.08);
+    background: var(--black);
+  }
+
+  footer p {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: rgba(200, 169, 110, 0.3);
+    text-transform: uppercase;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.1); }
+  }
+
+  /* Stars bg on content section */
+  .stars {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  @media (max-width: 600px) {
+    .poster-wrap { max-width: 100%; }
+    .tab-btn { padding: 18px 20px; font-size: 10px; letter-spacing: 2px; }
+    .tab-panel { padding: 50px 24px 80px; }
+    .synopsis-hook { font-size: 19px; }
+    .treatment-title { font-size: 36px; }
+    .download-btn { padding: 16px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Subtle star field -->
+<canvas class="stars" id="stars"></canvas>
+
+<!-- POSTER -->
+<section class="poster-section">
+  <div class="poster-wrap">
+    <img src="poster.png" alt="In Other Words — Film Poster">
+  </div>
+  <div class="scroll-hint" onclick="document.getElementById('content').scrollIntoView({behavior:'smooth'})">
+    <span>Read More</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- CONTENT -->
+<section class="content-section" id="content">
+  <div class="tabs-container">
+    <button class="tab-btn active" onclick="switchTab('synopsis', this)">Synopsis</button>
+    <div class="tab-divider"></div>
+    <button class="tab-btn" onclick="switchTab('treatment', this)">Film Treatment</button>
+  </div>
+
+  <!-- SYNOPSIS TAB -->
+  <div class="tab-panel active" id="tab-synopsis">
+
+    <p class="section-label">One-Page Pitch</p>
+
+    <div class="synopsis-hook">
+      In a future where humanity has retreated into sterile, subterranean colonies to escape a dying Earth, an aging, idealistic astrophysicist risks a terminal orbital mission to give his estranged wife the one thing she no longer believes in: a miracle.
+    </div>
+
+    <p class="section-title">The Protagonist</p>
+    <p class="synopsis-body">
+      <span class="character-name">ELIAS VANCE</span> is a man out of time. While the rest of the Colony is obsessed with oxygen yields and structural integrity, Elias spends his days restoring vintage records and dreaming of a sky he's never actually touched. He is driven by a singular, burning desire — to experience the <em>Spring</em> of the old world. Not the biological season, but the feeling of limitless possibility it once represented.
+    </p>
+
+    <p class="section-title">The Conflict</p>
+    <p class="synopsis-body">
+      The world outside is a graveyard of frozen red dust. For Elias's wife, <span class="character-name">CLARA</span> — a high-ranking Colony Administrator — his obsession with the heavens is a dangerous delusion that threatens their social standing and their safety. Their marriage has eroded into a series of functional exchanges. When Elias is diagnosed with a degenerative condition caused by the Colony's own recycled air, he realizes he will never see the stars from the ground.
+    </p>
+    <p class="synopsis-body">
+      So he decides not to stay on the ground.
+    </p>
+    <p class="synopsis-body">
+      He hijacks a decommissioned Seed probe — a relic scout vessel, never meant for deep orbit — and launches before anyone can stop him. No flight plan. No rescue window. He just goes up.
+    </p>
+
+    <p class="section-title">The Escalation</p>
+    <p class="synopsis-body">
+      What follows is two parallel films in one. Above: Elias, alone in a humming metal shell, punching through the atmosphere layer by layer — the poisoned brown sky giving way to violet, then black, then the impossible cathedral of open space. Below: Clara, ordered to lead the intercept and recovery operation. Except the only other launch vehicle has a seized bearing she quietly failed to report. She could have stopped him. She chose not to.
+    </p>
+    <p class="synopsis-body">
+      They talk. For the first time in years, they actually talk. And slowly, the probe's external navigation lights begin to move in long, sweeping arcs across the dead sky — a visual transmission. A love letter written in light, legible only to anyone willing to look up.
+    </p>
+    <p class="synopsis-body">
+      The Colony looks up.
+    </p>
+
+    <p class="section-title">The Resolution</p>
+    <p class="synopsis-body">
+      As Elias's oxygen thins, the grand gesture falls away with it. No more poetry. No more performance. In his final transmission, stripped of everything but truth, he says simply: <em>In other words, please be true. In other words, I love you.</em>
+    </p>
+    <p class="synopsis-body">
+      Clara defies direct orders to keep the exterior monitors live. Ten thousand people who had forgotten how to want something stand at the glass and watch Elias Vance burn up on re-entry — a single man-made shooting star crossing a sky they had stopped believing in.
+    </p>
+    <p class="synopsis-body">
+      He does not come home. But something does: the unbearable, necessary knowledge that beauty still exists, that love still demands to be spoken plainly, and that some people have to fly to the moon just to say what they mean.
+    </p>
+    <p class="synopsis-body">
+      In the silence after, Clara walks to the sealed door of the Colony's decommissioned Launch Sector — and for the first time in seventeen years, reaches for the wheel lock.
+    </p>
+
+  </div>
+
+  <!-- TREATMENT TAB -->
+  <div class="tab-panel" id="tab-treatment">
+    <div class="treatment-panel">
+      <p class="treatment-meta">Full Development Document</p>
+      <div class="treatment-divider"></div>
+      <h2 class="treatment-title">In Other Words</h2>
+      <p class="treatment-subtitle">
+        A complete 10-page film treatment — world notes, twelve sequences, full character arcs, and scene-by-scene breakdown.
+      </p>
+      <div class="treatment-divider"></div>
+      <a class="download-btn" href="treatment.docx" download="In_Other_Words_Film_Treatment.docx">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Download Treatment
+      </a>
+      <p class="treatment-meta">Word Document · Film Treatment V2</p>
+    </div>
+  </div>
+
+</section>
+
+<footer>
+  <p>Based on "Fly Me to the Moon" &nbsp;·&nbsp; Bart Howard, 1954 &nbsp;·&nbsp; Meridian Pictures &amp; Coldlight Productions</p>
+</footer>
+
+<script>
+  // Star field
+  const canvas = document.getElementById('stars');
+  const ctx = canvas.getContext('2d');
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+  const stars = Array.from({length: 120}, () => ({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    r: Math.random() * 0.9 + 0.2,
+    o: Math.random() * 0.6 + 0.2
+  }));
+  function drawStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    stars.forEach(s => {
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(240, 232, 208, ${s.o})`;
+      ctx.fill();
+    });
+  }
+  drawStars();
+
+  // Tab switching
+  function switchTab(name, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+    document.getElementById('content').scrollIntoView({behavior: 'smooth'});
+  }
+</script>
+
+</body>
+</html>
